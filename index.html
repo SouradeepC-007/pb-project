@@ -1,150 +1,165 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>TriageAssist</title>
-<meta name="claude:search" content="TriageAssist is a symptom triage chatbot prototype. Users pick age group, symptoms, severity and duration, and it suggests emergency, hospital, clinic or rest at home, with no diagnosis. Works in English, Hindi and Kannada. Looks like a clean chat with tappable answers.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Sans+Kannada:wght@400;600&display=swap">
+<meta name="theme-color" content="#0b6b62">
+<meta name="description" content="TriageAssist helps people consider an appropriate level of care. It does not diagnose or replace a healthcare professional.">
+<title>TriageAssist — Find the right level of care</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Kannada:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#eef3f1;--card:#fff;--ink:#12312f;--mute:#4d6663;--line:#cfdcd8;--acc:#0f6b66;--accT:#fff;--l0:#2e7d4f;--l1:#2a5fa8;--l2:#b25e00;--l3:#c62828;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1b1a;--card:#162826;--ink:#e6f1ef;--mute:#9db5b1;--line:#2a403d;--acc:#5fc4bc;--accT:#06201e;--l0:#5bc183;--l1:#7fa9ec;--l2:#f0a04b;--l3:#ff7a74;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0e1b1a;--card:#162826;--ink:#e6f1ef;--mute:#9db5b1;--line:#2a403d;--acc:#5fc4bc;--accT:#06201e;--l0:#5bc183;--l1:#7fa9ec;--l2:#f0a04b;--l3:#ff7a74;color-scheme:dark}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 Figtree,'Noto Sans Devanagari','Noto Sans Kannada',system-ui,sans-serif}
-.wrap{max-width:640px;margin:0 auto;padding:0 16px 40px}
-header{padding:20px 0 12px}
-h1{margin:0;font-size:28px;font-weight:800;letter-spacing:-.5px}
-header p{margin:2px 0 12px;color:var(--mute)}
-.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.lang button{padding:6px 14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;font:inherit;font-size:15px;cursor:pointer}
-.lang button[aria-pressed=true]{background:var(--acc);color:var(--accT);border-color:var(--acc)}
-.sos{margin-left:auto;background:var(--l3);color:#fff;text-decoration:none;font-weight:600;padding:6px 14px;border-radius:20px;font-size:15px}
-.chat{display:flex;flex-direction:column;gap:12px;margin-top:8px}
-.b{max-width:88%;padding:10px 14px;border-radius:16px;background:var(--card);border:1px solid var(--line);border-top-left-radius:4px}
-.u{align-self:flex-end;background:var(--acc);color:var(--accT);border:0;border-radius:16px;border-top-right-radius:4px}
-.opts{display:flex;flex-wrap:wrap;gap:8px}
-.opts button,.go,.again{font:inherit;padding:10px 16px;border-radius:12px;border:1.5px solid var(--acc);background:var(--card);color:var(--ink);cursor:pointer;text-align:left}
-.opts button[aria-pressed=true]{background:var(--acc);color:var(--accT)}
-.opts button.red{border-color:var(--l3)}
-.opts button.red[aria-pressed=true]{background:var(--l3);color:#fff}
-.go,.again{background:var(--acc);color:var(--accT);font-weight:600;align-self:flex-start}
-.go:disabled{opacity:.4;cursor:not-allowed}
-button:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-.res{background:var(--card);border:1px solid var(--line);border-left:10px solid var(--c);border-radius:14px;padding:16px 18px}
-.res h2{margin:0 0 6px;font-size:24px;line-height:1.2;color:var(--c);font-weight:800}
-.res p{margin:0 0 10px}
-.res h3{margin:12px 0 4px;font-size:15px;color:var(--mute);font-weight:600}
-.res ul{margin:0;padding-left:20px}
-.note{font-size:14px;color:var(--mute);border-top:1px solid var(--line);margin-top:12px;padding-top:10px}
-footer{margin-top:24px;font-size:13px;color:var(--mute)}
-@media (prefers-reduced-motion:no-preference){.chat>*:last-child{animation:in .25s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+:root{color-scheme:light;--bg:#f3f7f6;--surface:#fff;--ink:#142c2a;--muted:#5c716e;--line:#dce7e4;--brand:#08796e;--brand2:#075b54;--soft:#e7f4f1;--red:#b42318;--redbg:#fff0ee;--amber:#925400;--amberbg:#fff6e6;--blue:#2357a5;--bluebg:#edf4ff;--green:#176b43;--greenbg:#eaf7ef;--shadow:0 16px 48px rgba(24,61,55,.09)}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0d1918;--surface:#142522;--ink:#e8f2ef;--muted:#a6bbb6;--line:#2a403b;--brand:#69c9bb;--brand2:#a1e4d9;--soft:#193b35;--red:#ff938a;--redbg:#3b211f;--amber:#ffd08a;--amberbg:#3b3020;--blue:#9bbcff;--bluebg:#1c2d48;--green:#8ee0ae;--greenbg:#193729;--shadow:0 16px 48px rgba(0,0,0,.24)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 "DM Sans","Noto Sans Devanagari","Noto Sans Kannada",system-ui,sans-serif;min-height:100vh}
+button,select{font:inherit}button{cursor:pointer}button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--brand);outline-offset:3px}
+.shell{max-width:920px;margin:auto;padding:24px 18px 48px}.top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:24px}.brand{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border-radius:15px;background:var(--brand);color:white;display:grid;place-items:center;font-size:24px;font-weight:800}.brand strong{font-size:20px;letter-spacing:-.5px}.brand small{display:block;color:var(--muted);font-size:12px}.tools{display:flex;gap:8px;align-items:center}.tool{border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:9px 12px;border-radius:12px}.hero{display:grid;grid-template-columns:1.35fr .85fr;gap:20px;align-items:stretch;margin-bottom:20px}.hero-main{padding:30px;border-radius:24px;background:linear-gradient(135deg,#075b54,#0b8c7d);color:white;box-shadow:var(--shadow)}.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:1.4px;font-weight:800;opacity:.82}.hero h1{font-size:clamp(28px,5vw,42px);line-height:1.08;letter-spacing:-1.3px;margin:12px 0}.hero p{max-width:540px;margin:0;color:#e1f5f0}.hero-side{border:1px solid var(--line);background:var(--surface);border-radius:24px;padding:22px;display:flex;flex-direction:column;justify-content:center}.hero-side .big{font-size:34px}.hero-side strong{display:block;margin:7px 0}.hero-side p{color:var(--muted);font-size:14px;margin:0}
+.notice{display:flex;gap:12px;padding:14px 16px;background:var(--amberbg);border:1px solid color-mix(in srgb,var(--amber) 30%,transparent);border-radius:16px;color:var(--ink);margin-bottom:18px;font-size:14px}.notice b{color:var(--amber)}
+.layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:18px;align-items:start}.side,.panel{background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow)}.side{padding:18px;position:sticky;top:16px}.side h3{font-size:13px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin:0 0 14px}.step{display:flex;gap:10px;align-items:center;padding:9px 0;color:var(--muted);font-size:13px}.num{width:27px;height:27px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-weight:700;flex:none}.step.active{color:var(--brand);font-weight:700}.step.active .num{background:var(--brand);color:white;border-color:var(--brand)}.step.done .num{background:var(--soft);color:var(--brand);border-color:var(--soft)}
+.panel{padding:clamp(20px,4vw,34px);min-height:430px}.progress-top{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;font-weight:700;margin-bottom:9px}.track{height:6px;border-radius:99px;background:var(--line);overflow:hidden;margin-bottom:26px}.fill{height:100%;background:var(--brand);transition:width .25s}.kicker{color:var(--brand);font-size:12px;text-transform:uppercase;letter-spacing:1.1px;font-weight:800}.panel h2{font-size:clamp(23px,4vw,30px);letter-spacing:-.7px;line-height:1.2;margin:7px 0}.desc{color:var(--muted);margin:0 0 22px}.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.choice{display:flex;gap:10px;align-items:flex-start;text-align:left;border:1.5px solid var(--line);border-radius:14px;padding:13px;background:var(--surface);color:var(--ink);min-height:58px;transition:.15s}.choice:hover{border-color:var(--brand);transform:translateY(-1px)}.choice[aria-pressed=true]{border-color:var(--brand);background:var(--soft);box-shadow:inset 0 0 0 1px var(--brand)}.choice .mark{width:19px;height:19px;border:1.5px solid var(--muted);border-radius:6px;flex:none;margin-top:1px;display:grid;place-items:center;font-size:13px}.choice[aria-pressed=true] .mark{background:var(--brand);border-color:var(--brand);color:white}.choice.red{border-color:color-mix(in srgb,var(--red) 42%,var(--line))}.choice.red[aria-pressed=true]{background:var(--redbg);border-color:var(--red)}.choice.red[aria-pressed=true] .mark{background:var(--red);border-color:var(--red)}.actions{display:flex;justify-content:space-between;gap:10px;margin-top:24px}.primary,.secondary{border-radius:12px;padding:12px 18px;font-weight:700}.primary{background:var(--brand);color:white;border:1px solid var(--brand)}.primary:hover{background:var(--brand2)}.primary:disabled{opacity:.45;cursor:not-allowed}.secondary{background:var(--surface);border:1px solid var(--line);color:var(--ink)}
+.result{border-radius:18px;padding:20px;border:1px solid var(--line);border-left:7px solid var(--tone);background:var(--surface);margin-top:14px}.result h3{font-size:23px;margin:0 0 7px;color:var(--tone)}.result p{margin:0 0 12px}.result ul{padding-left:20px;margin:8px 0}.result li{margin:5px 0}.result.emergency{--tone:var(--red);background:var(--redbg)}.result.urgent{--tone:var(--amber);background:var(--amberbg)}.result.clinic{--tone:var(--blue);background:var(--bluebg)}.result.home{--tone:var(--green);background:var(--greenbg)}.call{display:inline-flex;margin-top:8px;padding:12px 17px;border-radius:12px;background:var(--red);color:white;text-decoration:none;font-weight:800}.fine{font-size:13px;color:var(--muted);margin-top:16px;border-top:1px solid var(--line);padding-top:13px}.hidden{display:none!important}.foot{margin:22px 4px 0;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.pill{display:inline-flex;padding:4px 9px;border-radius:99px;background:var(--soft);color:var(--brand);font-size:12px;font-weight:700}
+@media(max-width:720px){.shell{padding:16px 12px 36px}.hero{grid-template-columns:1fr}.hero-main{padding:24px}.hero-side{padding:16px;display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center}.hero-side .big{grid-row:span 2}.layout{grid-template-columns:1fr}.side{position:static;padding:12px 16px}.side h3{margin-bottom:8px}.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.step{display:flex;flex-direction:column;gap:5px;text-align:center;font-size:10px;padding:3px}.num{width:25px;height:25px}.panel{min-height:0}.choices{grid-template-columns:1fr 1fr}}
+@media(max-width:420px){.brand strong{font-size:17px}.tools .tool{padding:8px}.choices{grid-template-columns:1fr}.hero-main{padding:21px}.actions button{padding:11px 14px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="wrap">
-<header>
-<h1>TriageAssist</h1>
-<p id="sub"></p>
-<div class="bar"><div class="lang bar" id="lang" role="group" aria-label="Language"></div><a class="sos" href="tel:112">112 / 108</a></div>
+<div class="shell">
+<header class="top">
+ <div class="brand"><div class="logo" aria-hidden="true">✚</div><div><strong>TriageAssist</strong><small id="tagline">A clearer next step for your health</small></div></div>
+ <div class="tools">
+  <select class="tool" id="language" aria-label="Choose language"><option value="en">English</option><option value="hi">हिन्दी</option><option value="kn">ಕನ್ನಡ</option></select>
+  <button class="tool" id="theme" type="button" aria-label="Toggle dark mode">◐</button>
+ </div>
 </header>
-<main class="chat" id="chat" aria-live="polite"></main>
-<footer id="foot"></footer>
+<section class="hero">
+ <div class="hero-main"><div class="eyebrow" id="eyebrow">CARE GUIDANCE · NOT A DIAGNOSIS</div><h1 id="heroTitle">Know what to do next.</h1><p id="heroText">Answer a few simple questions to understand whether home monitoring, a clinic visit or urgent care may be appropriate.</p></div>
+ <aside class="hero-side"><div class="big" aria-hidden="true">🩺</div><div><strong id="sideTitle">A calm, guided check-in</strong><p id="sideText">No account. No saved answers. Your responses stay in this browser session.</p></div></aside>
+</section>
+<div class="notice" role="note"><span aria-hidden="true">ⓘ</span><div><b id="noticeTitle">Important:</b> <span id="noticeText">This prototype does not diagnose, rule out illness or replace a qualified healthcare professional. If someone seems seriously unwell, seek emergency help now.</span></div></div>
+<div class="layout">
+<aside class="side"><h3 id="stepsTitle">Your check-in</h3><div class="steps" id="steps"></div></aside>
+<main class="panel" id="app" aria-live="polite"></main>
+</div>
+<footer class="foot"><span id="footerLeft">Educational prototype · Not medical advice</span><span id="footerRight">If in India, call 112 for emergencies.</span></footer>
 </div>
 <script>
-const L={
-en:{n:'English',sub:'Find the right level of care. No diagnosis.',
-q:['Who is this for? Pick an age group.','What symptoms are there? Pick all that apply.','How severe is it?','How long has it been going on?'],
-age:['Under 1 year','1–12 years','13–64 years','65 or older'],
-s:{chest:'Chest pain or pressure',breath:'Trouble breathing',bleed:'Heavy bleeding',faint:'Fainting or confusion',stroke:'Face droop, weak arm or slurred speech',fever:'Fever',cough:'Cough or cold',throat:'Sore throat',stomach:'Vomiting or loose motions',head:'Headache',pain:'Body ache',rash:'Rash or itching',injury:'Minor cut or sprain'},
-sev:['Mild','Moderate','Severe'],dur:['Less than a day','1–3 days','More than 3 days'],done:'Continue',
-lv:[['Rest at home','Rest, drink fluids and watch how you feel. See a doctor if it gets worse.'],['See a clinic soon','Visit a doctor within 1–2 days.'],['Go to a hospital today','Go to a hospital today. Do not wait.'],['Emergency: call 112 or 108','Call 112 or 108 now. Do not travel alone or wait.']],
-rs:{flag:'You picked a warning sign.',sev:'Symptoms are severe.',dur:'Lasting more than 3 days.',age:'Infants and people over 65 need care sooner.',many:'Several symptoms together.',ok:'Mild and recent symptoms.'},
-note:'This is not a diagnosis. A doctor must assess you.',again:'Start again',why:'Why this result',proto:'Prototype: rules need clinician review.'},
-hi:{n:'हिन्दी',sub:'सही स्तर की देखभाल जानें। निदान नहीं।',
-q:['यह किसके लिए है? आयु वर्ग चुनें।','क्या लक्षण हैं? सभी चुनें।','यह कितना गंभीर है?','यह कब से है?'],
-age:['1 साल से कम','1–12 साल','13–64 साल','65 या अधिक'],
-s:{chest:'सीने में दर्द या दबाव',breath:'साँस लेने में तकलीफ',bleed:'ज़्यादा खून बहना',faint:'बेहोशी या भ्रम',stroke:'चेहरा टेढ़ा, बाँह कमज़ोर या बोलने में दिक्कत',fever:'बुखार',cough:'खाँसी या ज़ुकाम',throat:'गले में खराश',stomach:'उल्टी या दस्त',head:'सिरदर्द',pain:'बदन दर्द',rash:'दाने या खुजली',injury:'छोटा कट या मोच'},
-sev:['हल्का','मध्यम','गंभीर'],dur:['एक दिन से कम','1–3 दिन','3 दिन से ज़्यादा'],done:'आगे बढ़ें',
-lv:[['घर पर आराम करें','आराम करें, तरल पदार्थ पिएँ और निगरानी रखें। हालत बिगड़े तो डॉक्टर को दिखाएँ।'],['जल्द क्लिनिक जाएँ','1–2 दिन में डॉक्टर को दिखाएँ।'],['आज अस्पताल जाएँ','आज ही अस्पताल जाएँ। इंतज़ार न करें।'],['आपातकाल: 112 या 108 पर कॉल करें','अभी 112 या 108 पर कॉल करें। अकेले न जाएँ, इंतज़ार न करें।']],
-rs:{flag:'आपने खतरे का संकेत चुना है।',sev:'लक्षण गंभीर हैं।',dur:'3 दिन से ज़्यादा समय से है।',age:'शिशुओं और 65+ को जल्दी इलाज चाहिए।',many:'कई लक्षण एक साथ हैं।',ok:'लक्षण हल्के और नए हैं।'},
-note:'यह निदान नहीं है। डॉक्टर से जाँच ज़रूरी है।',again:'फिर से शुरू करें',why:'यह नतीजा क्यों',proto:'प्रोटोटाइप: नियमों की चिकित्सक समीक्षा ज़रूरी।'},
-kn:{n:'ಕನ್ನಡ',sub:'ಸರಿಯಾದ ಆರೈಕೆ ಹಂತ ತಿಳಿಯಿರಿ. ರೋಗನಿರ್ಣಯ ಇಲ್ಲ.',
-q:['ಇದು ಯಾರಿಗೆ? ವಯಸ್ಸಿನ ಗುಂಪು ಆಯ್ಕೆಮಾಡಿ.','ಯಾವ ಲಕ್ಷಣಗಳಿವೆ? ಎಲ್ಲವನ್ನೂ ಆಯ್ಕೆಮಾಡಿ.','ಇದು ಎಷ್ಟು ತೀವ್ರವಾಗಿದೆ?','ಇದು ಎಷ್ಟು ಸಮಯದಿಂದ ಇದೆ?'],
-age:['1 ವರ್ಷದೊಳಗೆ','1–12 ವರ್ಷ','13–64 ವರ್ಷ','65 ಅಥವಾ ಹೆಚ್ಚು'],
-s:{chest:'ಎದೆನೋವು ಅಥವಾ ಒತ್ತಡ',breath:'ಉಸಿರಾಟದ ತೊಂದರೆ',bleed:'ಹೆಚ್ಚು ರಕ್ತಸ್ರಾವ',faint:'ಪ್ರಜ್ಞೆ ತಪ್ಪುವುದು ಅಥವಾ ಗೊಂದಲ',stroke:'ಮುಖ ಸೆಳೆತ, ಕೈ ದುರ್ಬಲ ಅಥವಾ ಮಾತು ತೊದಲುವುದು',fever:'ಜ್ವರ',cough:'ಕೆಮ್ಮು ಅಥವಾ ಶೀತ',throat:'ಗಂಟಲು ನೋವು',stomach:'ವಾಂತಿ ಅಥವಾ ಭೇದಿ',head:'ತಲೆನೋವು',pain:'ಮೈಕೈ ನೋವು',rash:'ದದ್ದು ಅಥವಾ ತುರಿಕೆ',injury:'ಸಣ್ಣ ಗಾಯ ಅಥವಾ ಉಳುಕು'},
-sev:['ಸೌಮ್ಯ','ಮಧ್ಯಮ','ತೀವ್ರ'],dur:['ಒಂದು ದಿನಕ್ಕಿಂತ ಕಡಿಮೆ','1–3 ದಿನ','3 ದಿನಕ್ಕಿಂತ ಹೆಚ್ಚು'],done:'ಮುಂದುವರಿಸಿ',
-lv:[['ಮನೆಯಲ್ಲಿ ವಿಶ್ರಾಂತಿ ಪಡೆಯಿರಿ','ವಿಶ್ರಾಂತಿ ಪಡೆಯಿರಿ, ದ್ರವ ಪದಾರ್ಥ ಕುಡಿಯಿರಿ. ಹೆಚ್ಚಾದರೆ ವೈದ್ಯರನ್ನು ಭೇಟಿಯಾಗಿ.'],['ಶೀಘ್ರದಲ್ಲಿ ಕ್ಲಿನಿಕ್‌ಗೆ ಹೋಗಿ','1–2 ದಿನಗಳಲ್ಲಿ ವೈದ್ಯರನ್ನು ಭೇಟಿಯಾಗಿ.'],['ಇಂದೇ ಆಸ್ಪತ್ರೆಗೆ ಹೋಗಿ','ಇಂದೇ ಆಸ್ಪತ್ರೆಗೆ ಹೋಗಿ. ಕಾಯಬೇಡಿ.'],['ತುರ್ತು: 112 ಅಥವಾ 108 ಗೆ ಕರೆ ಮಾಡಿ','ಈಗಲೇ 112 ಅಥವಾ 108 ಗೆ ಕರೆ ಮಾಡಿ. ಕಾಯಬೇಡಿ.']],
-rs:{flag:'ನೀವು ಎಚ್ಚರಿಕೆಯ ಲಕ್ಷಣ ಆರಿಸಿದ್ದೀರಿ.',sev:'ಲಕ್ಷಣಗಳು ತೀವ್ರವಾಗಿವೆ.',dur:'3 ದಿನಕ್ಕಿಂತ ಹೆಚ್ಚು ಕಾಲದಿಂದ ಇದೆ.',age:'ಶಿಶುಗಳು ಮತ್ತು 65+ ಗೆ ಬೇಗ ಆರೈಕೆ ಬೇಕು.',many:'ಹಲವು ಲಕ್ಷಣಗಳು ಒಟ್ಟಿಗೆ ಇವೆ.',ok:'ಲಕ್ಷಣಗಳು ಸೌಮ್ಯ ಮತ್ತು ಇತ್ತೀಚಿನವು.'},
-note:'ಇದು ರೋಗನಿರ್ಣಯ ಅಲ್ಲ. ವೈದ್ಯರ ಪರೀಕ್ಷೆ ಅಗತ್ಯ.',again:'ಮತ್ತೆ ಆರಂಭಿಸಿ',why:'ಈ ಫಲಿತಾಂಶ ಏಕೆ',proto:'ಮಾದರಿ: ನಿಯಮಗಳಿಗೆ ವೈದ್ಯರ ಪರಿಶೀಲನೆ ಅಗತ್ಯ.'}
-};
-const RED=['chest','breath','bleed','faint','stroke'];
-const SYM=[...RED,'fever','cough','throat','stomach','head','pain','rash','injury'];
-const COL=['--l0','--l1','--l2','--l3'];
-let st;const reset=()=>st={lang:st?st.lang:'en',step:0,age:null,syms:[],sev:null,dur:null};reset();
-
-function triage(){
- const r=[];
- if(st.syms.some(s=>RED.includes(s)))return{lv:3,r:['flag']};
- let lv=st.sev;
- if(st.sev==2)r.push('sev');
- if(st.dur==2){lv++;r.push('dur')}
- if(st.age==0||st.age==3){lv++;r.push('age')}
- if(st.syms.length>=3){lv++;r.push('many')}
- if(st.age==0&&st.syms.includes('fever')){lv=Math.max(lv,2);if(!r.includes('age'))r.push('age')}
- if(!r.length)r.push('ok');
- return{lv:Math.min(lv,2),r};
-}
-
-function esc(s){return s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
+const T={
+en:{
+tagline:"A clearer next step for your health",eyebrow:"CARE GUIDANCE · NOT A DIAGNOSIS",heroTitle:"Know what to do next.",heroText:"Answer a few simple questions to understand whether home monitoring, a clinic visit or urgent care may be appropriate.",sideTitle:"A calm, guided check-in",sideText:"No account. No saved answers. Your responses stay in this browser session.",noticeTitle:"Important:",noticeText:"This prototype does not diagnose, rule out illness or replace a qualified healthcare professional. If someone seems seriously unwell, seek emergency help now.",stepsTitle:"Your check-in",footerLeft:"Educational prototype · Not medical advice",footerRight:"If in India, call 112 for emergencies.",
+steps:["Age","Warning signs","Symptoms","Details"],start:"Start check-in",startDesc:"This usually takes about a minute. For a medical emergency, do not use this tool—call emergency services.",begin:"Begin",back:"Back",next:"Continue",finish:"See guidance",restart:"Start again",selectOne:"Choose one answer to continue.",selectMany:"Choose all that apply, or choose “None of these”.",
+ageQ:"Who is this check-in for?",ageD:"Age can affect how quickly someone should be assessed.",ages:["Under 1 year","1–12 years","13–64 years","65 years or older"],
+redQ:"Is any warning sign happening now?",redD:"If yes, get emergency help now. Do not continue the questionnaire.",reds:["Severe trouble breathing or gasping","Chest pain or pressure that is severe, new or ongoing","Unconscious, difficult to wake, or sudden severe confusion","Face drooping, sudden arm weakness, or sudden trouble speaking","Heavy bleeding that will not stop","A seizure happening now or repeated seizures","Severe allergic reaction with breathing difficulty or swelling of tongue/throat","Major injury or sudden severe worsening"],none:"None of these",unsure:"I'm not sure",
+symQ:"What symptoms are present?",symD:"Select all that apply. This list is not exhaustive.",syms:["Fever or chills","Cough, cold or congestion","Sore throat","Vomiting or diarrhoea","Headache","Body or muscle aches","Rash or itching","Mild cut, bruise or sprain","Pain somewhere else","Something not listed"],symOther:"If something is not listed, choose “Something not listed”.",
+sevQ:"How severe does it feel right now?",sevD:"Choose the closest description. If you are unsure, choose “Not sure”.",sevs:["Mild — manageable and not stopping usual activities","Moderate — affecting usual activities","Severe — very difficult to manage","Not sure"],
+worseQ:"Is it getting worse quickly?",worseD:"Think about how the person has felt over the last few hours.",yes:"Yes",no:"No",unsure2:"Not sure",
+durQ:"How long have the symptoms been present?",durD:"Choose the closest time period.",durs:["Less than 24 hours","1–3 days","More than 3 days","Not sure"],
+impactQ:"Can the person drink fluids and do their usual basic activities?",impactD:"For a child, consider whether they are behaving and responding normally.",impacts:["Yes, mostly as usual","Some difficulty","No / much less responsive than usual","Not sure"],
+resultTitle:"Suggested next step",why:"Why this guidance was shown",safety:"Please remember",emergencyTitle:"Get emergency help now",emergencyText:"A warning sign was selected. Call your local emergency number now. In India, call 112. Do not wait for this questionnaire or travel alone if urgent help is needed.",urgentTitle:"Seek urgent medical assessment today",urgentText:"The answers include uncertainty or features that should be assessed promptly. Contact a healthcare professional or urgent care service today. If the person becomes seriously unwell, call emergency services.",clinicTitle:"Arrange a clinic or doctor visit soon",clinicText:"Arrange a healthcare professional assessment within the next 24 hours, especially if symptoms persist or interfere with daily activities.",homeTitle:"Home monitoring may be reasonable for now",homeText:"Based only on the answers provided, no warning sign was selected and symptoms were described as mild and recent. Rest and monitor how the person feels. Ask a trusted adult to help if the person is under 18.",homeBullets:["Keep an eye on symptoms and changes.","Drink fluids if able and rest.","Seek medical advice if symptoms persist, worsen or concern you."],
+notListed:"Because the symptom is not covered by this prototype, contact a healthcare professional for advice rather than relying on an automated result.",unsureMsg:"Because an answer is uncertain, this tool cannot safely suggest home monitoring. Please get advice from a healthcare professional today.",childMsg:"If this is for someone under 18, involve a parent, guardian or trusted adult in getting care.",elderMsg:"Older adults may need assessment sooner, even when symptoms seem mild.",infantMsg:"For an infant under 1 year, contact a healthcare professional promptly for guidance.",noDiagnosis:"This is care-navigation guidance, not a diagnosis. It cannot rule out serious illness. If your concern remains, seek professional help.",privacy:"Privacy: answers are processed in this page only and are not sent to a server or saved by this prototype.",redFlag:"A warning sign was selected.",severe:"Severe symptoms were reported.",worsening:"Symptoms are getting worse quickly.",impact:"Usual activities or responsiveness are affected.",duration:"Symptoms have lasted more than 3 days.",vulnerable:"Age may increase the need for prompt assessment.",notSure:"One or more answers were uncertain.",symptomOtherReason:"A selected symptom is outside this prototype's list.",mildRecent:"Symptoms were described as mild and recent.",call112:"Call 112",change:"Change answers",restartHint:"You can restart to begin a new check-in."
+},
+hi:{
+tagline:"स्वास्थ्य के लिए अगला सही कदम",eyebrow:"देखभाल संबंधी मार्गदर्शन · निदान नहीं",heroTitle:"आगे क्या करना है, जानें।",heroText:"कुछ आसान सवालों के जवाब दें ताकि घर पर निगरानी, क्लिनिक या तुरंत चिकित्सा सहायता के बारे में मार्गदर्शन मिल सके।",sideTitle:"आसान और निर्देशित जाँच",sideText:"कोई खाता नहीं। जवाब सेव नहीं होते। आपके जवाब इसी ब्राउज़र सत्र में रहते हैं।",noticeTitle:"ज़रूरी:",noticeText:"यह प्रोटोटाइप बीमारी का निदान नहीं करता और डॉक्टर की जगह नहीं लेता। यदि कोई व्यक्ति गंभीर रूप से अस्वस्थ लगे, तो तुरंत आपातकालीन सहायता लें।",stepsTitle:"आपकी जाँच",footerLeft:"शैक्षणिक प्रोटोटाइप · चिकित्सा सलाह नहीं",footerRight:"भारत में आपातकाल के लिए 112 पर कॉल करें।",
+steps:["उम्र","चेतावनी संकेत","लक्षण","विवरण"],start:"जाँच शुरू करें",startDesc:"इसमें लगभग एक मिनट लगेगा। आपातकाल में इस टूल का उपयोग न करें—आपातकालीन सेवा को कॉल करें।",begin:"शुरू करें",back:"वापस",next:"आगे बढ़ें",finish:"मार्गदर्शन देखें",restart:"फिर से शुरू करें",selectOne:"आगे बढ़ने के लिए एक जवाब चुनें।",selectMany:"सभी लागू विकल्प चुनें या “इनमें से कोई नहीं” चुनें।",
+ageQ:"यह जाँच किसके लिए है?",ageD:"उम्र से यह तय हो सकता है कि कितनी जल्दी जाँच ज़रूरी है।",ages:["1 साल से कम","1–12 साल","13–64 साल","65 साल या अधिक"],
+redQ:"क्या अभी इनमें से कोई चेतावनी संकेत है?",redD:"यदि हाँ, तो तुरंत आपातकालीन सहायता लें। सवाल जारी न रखें।",reds:["साँस लेने में बहुत कठिनाई","सीने में तेज़, नया या लगातार दर्द/दबाव","बेहोशी, जगाने में कठिनाई या अचानक गंभीर भ्रम","चेहरा टेढ़ा होना, अचानक बाँह कमज़ोर होना या बोलने में अचानक कठिनाई","बहुत अधिक खून बहना जो रुक नहीं रहा","अभी दौरा पड़ना या बार-बार दौरे पड़ना","गंभीर एलर्जी के साथ साँस की कठिनाई या जीभ/गले में सूजन","बड़ी चोट या अचानक बहुत बिगड़ना"],none:"इनमें से कोई नहीं",unsure:"मुझे यक़ीन नहीं",
+symQ:"कौन से लक्षण हैं?",symD:"लागू सभी विकल्प चुनें। यह सूची पूरी नहीं है।",syms:["बुखार या ठंड लगना","खाँसी, ज़ुकाम या नाक बंद","गले में खराश","उल्टी या दस्त","सिरदर्द","शरीर या मांसपेशियों में दर्द","दाने या खुजली","हल्का कट, चोट या मोच","कहीं और दर्द","सूची में नहीं है"],symOther:"यदि लक्षण सूची में नहीं है, तो “सूची में नहीं है” चुनें।",
+sevQ:"अभी यह कितना गंभीर महसूस हो रहा है?",sevD:"सबसे उपयुक्त विकल्प चुनें। यक़ीन न हो तो “पता नहीं” चुनें।",sevs:["हल्का — संभालने योग्य","मध्यम — रोज़मर्रा के काम प्रभावित","गंभीर — संभालना बहुत मुश्किल","पता नहीं"],
+worseQ:"क्या स्थिति तेज़ी से बिगड़ रही है?",worseD:"पिछले कुछ घंटों में स्थिति कैसी रही, सोचें।",yes:"हाँ",no:"नहीं",unsure2:"पता नहीं",
+durQ:"लक्षण कब से हैं?",durD:"सबसे उपयुक्त समय चुनें।",durs:["24 घंटे से कम","1–3 दिन","3 दिन से अधिक","पता नहीं"],
+impactQ:"क्या व्यक्ति पानी पी सकता है और सामान्य बुनियादी काम कर सकता है?",impactD:"बच्चे के लिए देखें कि वह सामान्य रूप से व्यवहार और प्रतिक्रिया कर रहा है या नहीं।",impacts:["हाँ, लगभग सामान्य","कुछ कठिनाई","नहीं / सामान्य से बहुत कम प्रतिक्रिया","पता नहीं"],
+resultTitle:"सुझाया गया अगला कदम",why:"यह मार्गदर्शन क्यों दिखाया गया",safety:"ध्यान रखें",emergencyTitle:"अभी आपातकालीन सहायता लें",emergencyText:"एक चेतावनी संकेत चुना गया है। अभी स्थानीय आपातकालीन नंबर पर कॉल करें। भारत में 112 पर कॉल करें। इंतज़ार न करें।",urgentTitle:"आज ही तुरंत चिकित्सा जाँच लें",urgentText:"जवाबों में अनिश्चितता या ऐसे संकेत हैं जिनकी जल्द जाँच होनी चाहिए। आज ही डॉक्टर या तत्काल देखभाल सेवा से संपर्क करें।",clinicTitle:"जल्द डॉक्टर या क्लिनिक जाएँ",clinicText:"अगले 24 घंटों में डॉक्टर से जाँच करवाएँ, खासकर यदि लक्षण बने रहें या रोज़मर्रा के काम प्रभावित हों।",homeTitle:"फिलहाल घर पर निगरानी उचित हो सकती है",homeText:"दिए गए जवाबों के अनुसार कोई चेतावनी संकेत नहीं चुना गया और लक्षण हल्के व हाल के बताए गए। आराम करें और स्थिति पर नज़र रखें।",homeBullets:["लक्षणों और बदलावों पर ध्यान दें।","यदि संभव हो तो तरल पदार्थ लें और आराम करें।","लक्षण बने रहें, बिगड़ें या चिंता हो तो डॉक्टर से सलाह लें।"],
+notListed:"यह लक्षण इस प्रोटोटाइप में शामिल नहीं है। स्वचालित नतीजे पर निर्भर रहने के बजाय डॉक्टर से सलाह लें।",unsureMsg:"एक जवाब स्पष्ट नहीं है, इसलिए यह टूल सुरक्षित रूप से घर पर निगरानी की सलाह नहीं दे सकता। आज ही डॉक्टर से सलाह लें।",childMsg:"यदि यह 18 साल से कम उम्र के व्यक्ति के लिए है, तो माता-पिता, अभिभावक या भरोसेमंद बड़े को शामिल करें।",elderMsg:"बुज़ुर्गों को हल्के लक्षणों में भी जल्दी जाँच की ज़रूरत हो सकती है।",infantMsg:"1 साल से कम उम्र के शिशु के लिए तुरंत स्वास्थ्यकर्मी से मार्गदर्शन लें।",noDiagnosis:"यह देखभाल संबंधी मार्गदर्शन है, निदान नहीं। यह गंभीर बीमारी को खारिज नहीं कर सकता। चिंता बनी रहे तो डॉक्टर से संपर्क करें।",privacy:"गोपनीयता: जवाब इसी पेज में प्रोसेस होते हैं। इस प्रोटोटाइप में वे सर्वर पर नहीं भेजे या सेव नहीं किए जाते।",redFlag:"एक चेतावनी संकेत चुना गया।",severe:"गंभीर लक्षण बताए गए।",worsening:"स्थिति तेज़ी से बिगड़ रही है।",impact:"सामान्य गतिविधियाँ या प्रतिक्रिया प्रभावित हैं।",duration:"लक्षण 3 दिन से अधिक समय से हैं।",vulnerable:"उम्र के कारण जल्दी जाँच ज़रूरी हो सकती है।",notSure:"एक या अधिक जवाब स्पष्ट नहीं थे।",symptomOtherReason:"चुना गया लक्षण इस प्रोटोटाइप की सूची में नहीं है।",mildRecent:"लक्षण हल्के और हाल के बताए गए।",call112:"112 पर कॉल करें",change:"जवाब बदलें",restartHint:"नई जाँच शुरू करने के लिए फिर से शुरू करें।"
+},
+kn:{
+tagline:"ಆರೋಗ್ಯಕ್ಕಾಗಿ ಮುಂದಿನ ಸರಿಯಾದ ಹೆಜ್ಜೆ",eyebrow:"ಆರೈಕೆ ಮಾರ್ಗದರ್ಶನ · ರೋಗನಿರ್ಣಯವಲ್ಲ",heroTitle:"ಮುಂದೆ ಏನು ಮಾಡಬೇಕು ಎಂದು ತಿಳಿಯಿರಿ.",heroText:"ಮನೆದಲ್ಲಿ ಗಮನಿಸುವುದೇ, ಕ್ಲಿನಿಕ್‌ಗೆ ಹೋಗುವುದೇ ಅಥವಾ ತುರ್ತು ಆರೈಕೆಯೇ ಸೂಕ್ತವೆಂದು ತಿಳಿಯಲು ಕೆಲವು ಸರಳ ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಿಸಿ.",sideTitle:"ಸರಳ ಮಾರ್ಗದರ್ಶಿತ ಪರಿಶೀಲನೆ",sideText:"ಖಾತೆ ಬೇಡ. ಉತ್ತರಗಳನ್ನು ಉಳಿಸುವುದಿಲ್ಲ. ನಿಮ್ಮ ಉತ್ತರಗಳು ಈ ಬ್ರೌಸರ್ ಅಧಿವೇಶನದಲ್ಲೇ ಇರುತ್ತವೆ.",noticeTitle:"ಮುಖ್ಯ:",noticeText:"ಈ ಮಾದರಿ ರೋಗನಿರ್ಣಯ ಮಾಡುವುದಿಲ್ಲ ಅಥವಾ ವೈದ್ಯರ ಬದಲಿಯಾಗುವುದಿಲ್ಲ. ಯಾರಾದರೂ ಗಂಭೀರವಾಗಿ ಅಸ್ವಸ್ಥರಾಗಿದ್ದರೆ ತಕ್ಷಣ ತುರ್ತು ಸಹಾಯ ಪಡೆಯಿರಿ.",stepsTitle:"ನಿಮ್ಮ ಪರಿಶೀಲನೆ",footerLeft:"ಶೈಕ್ಷಣಿಕ ಮಾದರಿ · ವೈದ್ಯಕೀಯ ಸಲಹೆಯಲ್ಲ",footerRight:"ಭಾರತದಲ್ಲಿ ತುರ್ತು ಪರಿಸ್ಥಿತಿಗೆ 112 ಕರೆಮಾಡಿ.",
+steps:["ವಯಸ್ಸು","ಎಚ್ಚರಿಕೆ ಸೂಚನೆಗಳು","ಲಕ್ಷಣಗಳು","ವಿವರಗಳು"],start:"ಪರಿಶೀಲನೆ ಪ್ರಾರಂಭಿಸಿ",startDesc:"ಇದಕ್ಕೆ ಸುಮಾರು ಒಂದು ನಿಮಿಷ ಬೇಕಾಗುತ್ತದೆ. ತುರ್ತು ಪರಿಸ್ಥಿತಿಯಲ್ಲಿ ಈ ಸಾಧನ ಬಳಸಬೇಡಿ—ತುರ್ತು ಸೇವೆಗೆ ಕರೆಮಾಡಿ.",begin:"ಪ್ರಾರಂಭಿಸಿ",back:"ಹಿಂದೆ",next:"ಮುಂದುವರಿಸಿ",finish:"ಮಾರ್ಗದರ್ಶನ ನೋಡಿ",restart:"ಮತ್ತೆ ಪ್ರಾರಂಭಿಸಿ",selectOne:"ಮುಂದುವರಿಸಲು ಒಂದು ಉತ್ತರ ಆಯ್ಕೆಮಾಡಿ.",selectMany:"ಅನ್ವಯಿಸುವ ಎಲ್ಲವನ್ನೂ ಅಥವಾ “ಇವುಗಳಲ್ಲಿ ಯಾವುದೂ ಇಲ್ಲ” ಆಯ್ಕೆಮಾಡಿ.",
+ageQ:"ಈ ಪರಿಶೀಲನೆ ಯಾರಿಗಾಗಿ?",ageD:"ಎಷ್ಟು ಬೇಗ ಆರೈಕೆ ಬೇಕು ಎಂಬುದರ ಮೇಲೆ ವಯಸ್ಸು ಪರಿಣಾಮ ಬೀರುತ್ತದೆ.",ages:["1 ವರ್ಷದೊಳಗೆ","1–12 ವರ್ಷ","13–64 ವರ್ಷ","65 ವರ್ಷ ಅಥವಾ ಹೆಚ್ಚು"],
+redQ:"ಈಗ ಯಾವುದಾದರೂ ಎಚ್ಚರಿಕೆ ಸೂಚನೆ ಇದೆಯೇ?",redD:"ಹೌದಾದರೆ ತಕ್ಷಣ ತುರ್ತು ಸಹಾಯ ಪಡೆಯಿರಿ. ಪ್ರಶ್ನಾವಳಿಯನ್ನು ಮುಂದುವರಿಸಬೇಡಿ.",reds:["ಉಸಿರಾಡಲು ತೀವ್ರ ತೊಂದರೆ","ತೀವ್ರವಾದ, ಹೊಸದಾಗಿ ಕಾಣಿಸಿಕೊಂಡ ಅಥವಾ ಮುಂದುವರಿಯುವ ಎದೆನೋವು/ಒತ್ತಡ","ಪ್ರಜ್ಞೆ ತಪ್ಪುವುದು, ಎಬ್ಬಿಸಲು ಕಷ್ಟ ಅಥವಾ ಹಠಾತ್ ಗೊಂದಲ","ಮುಖ ಓರೆಯಾಗುವುದು, ಕೈ ಹಠಾತ್ ದುರ್ಬಲವಾಗುವುದು ಅಥವಾ ಮಾತಿನ ತೊಂದರೆ","ನಿಲ್ಲದ ಹೆಚ್ಚಿನ ರಕ್ತಸ್ರಾವ","ಈಗ ಸೆಳೆತ ಅಥವಾ ಮರುಮರು ಸೆಳೆತ","ಉಸಿರಾಟದ ತೊಂದರೆ ಅಥವಾ ನಾಲಿಗೆ/ಗಂಟಲು ಊತದೊಂದಿಗೆ ತೀವ್ರ ಅಲರ್ಜಿ","ದೊಡ್ಡ ಗಾಯ ಅಥವಾ ಹಠಾತ್ ತೀವ್ರ ಹದಗೆಡುವಿಕೆ"],none:"ಇವುಗಳಲ್ಲಿ ಯಾವುದೂ ಇಲ್ಲ",unsure:"ಖಚಿತವಿಲ್ಲ",
+symQ:"ಯಾವ ಲಕ್ಷಣಗಳಿವೆ?",symD:"ಅನ್ವಯಿಸುವ ಎಲ್ಲವನ್ನೂ ಆಯ್ಕೆಮಾಡಿ. ಈ ಪಟ್ಟಿ ಸಂಪೂರ್ಣವಲ್ಲ.",syms:["ಜ್ವರ ಅಥವಾ ಚಳಿ","ಕೆಮ್ಮು, ಶೀತ ಅಥವಾ ಮೂಗು ಕಟ್ಟುವುದು","ಗಂಟಲು ನೋವು","ವಾಂತಿ ಅಥವಾ ಅತಿಸಾರ","ತಲೆನೋವು","ದೇಹ ಅಥವಾ ಸ್ನಾಯು ನೋವು","ದದ್ದು ಅಥವಾ ತುರಿಕೆ","ಸಣ್ಣ ಗಾಯ, ಮೂಗೇಟು ಅಥವಾ ಉಳುಕು","ಬೇರೆಡೆ ನೋವು","ಪಟ್ಟಿಯಲ್ಲಿ ಇಲ್ಲ"],symOther:"ಲಕ್ಷಣ ಪಟ್ಟಿಯಲ್ಲಿ ಇಲ್ಲದಿದ್ದರೆ “ಪಟ್ಟಿಯಲ್ಲಿ ಇಲ್ಲ” ಆಯ್ಕೆಮಾಡಿ.",
+sevQ:"ಈಗ ಎಷ್ಟು ತೀವ್ರವಾಗಿದೆ?",sevD:"ಹತ್ತಿರವಾದ ವಿವರಣೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ. ಖಚಿತವಿಲ್ಲದಿದ್ದರೆ “ಖಚಿತವಿಲ್ಲ” ಆಯ್ಕೆಮಾಡಿ.",sevs:["ಸೌಮ್ಯ — ನಿಭಾಯಿಸಬಹುದು","ಮಧ್ಯಮ — ದೈನಂದಿನ ಕೆಲಸಗಳಿಗೆ ತೊಂದರೆ","ತೀವ್ರ — ನಿಭಾಯಿಸಲು ತುಂಬಾ ಕಷ್ಟ","ಖಚಿತವಿಲ್ಲ"],
+worseQ:"ಸ್ಥಿತಿ ವೇಗವಾಗಿ ಹದಗೆಡುತ್ತಿದೆಯೇ?",worseD:"ಕಳೆದ ಕೆಲವು ಗಂಟೆಗಳಲ್ಲಿ ಹೇಗಿದೆ ಎಂದು ಯೋಚಿಸಿ.",yes:"ಹೌದು",no:"ಇಲ್ಲ",unsure2:"ಖಚಿತವಿಲ್ಲ",
+durQ:"ಲಕ್ಷಣಗಳು ಎಷ್ಟು ಸಮಯದಿಂದ ಇವೆ?",durD:"ಹತ್ತಿರವಾದ ಅವಧಿಯನ್ನು ಆಯ್ಕೆಮಾಡಿ.",durs:["24 ಗಂಟೆಗಳಿಗಿಂತ ಕಡಿಮೆ","1–3 ದಿನಗಳು","3 ದಿನಗಳಿಗಿಂತ ಹೆಚ್ಚು","ಖಚಿತವಿಲ್ಲ"],
+impactQ:"ವ್ಯಕ್ತಿಗೆ ದ್ರವ ಕುಡಿಯಲು ಮತ್ತು ಸಾಮಾನ್ಯ ಮೂಲಭೂತ ಕೆಲಸ ಮಾಡಲು ಸಾಧ್ಯವೇ?",impactD:"ಮಗುವಾದರೆ, ಅದು ಸಾಮಾನ್ಯವಾಗಿ ವರ್ತಿಸುತ್ತಿದೆಯೇ ಮತ್ತು ಪ್ರತಿಕ್ರಿಯಿಸುತ್ತಿದೆಯೇ ಗಮನಿಸಿ.",impacts:["ಹೌದು, ಬಹುತೇಕ ಎಂದಿನಂತೆ","ಸ್ವಲ್ಪ ತೊಂದರೆ","ಇಲ್ಲ / ಸಾಮಾನ್ಯಕ್ಕಿಂತ ಕಡಿಮೆ ಪ್ರತಿಕ್ರಿಯೆ","ಖಚಿತವಿಲ್ಲ"],
+resultTitle:"ಸೂಚಿಸಲಾದ ಮುಂದಿನ ಹೆಜ್ಜೆ",why:"ಈ ಮಾರ್ಗದರ್ಶನ ಏಕೆ ತೋರಿಸಲಾಗಿದೆ",safety:"ದಯವಿಟ್ಟು ಗಮನಿಸಿ",emergencyTitle:"ಈಗಲೇ ತುರ್ತು ಸಹಾಯ ಪಡೆಯಿರಿ",emergencyText:"ಒಂದು ಎಚ್ಚರಿಕೆ ಸೂಚನೆಯನ್ನು ಆಯ್ಕೆಮಾಡಲಾಗಿದೆ. ತಕ್ಷಣ ಸ್ಥಳೀಯ ತುರ್ತು ಸಂಖ್ಯೆಗೆ ಕರೆಮಾಡಿ. ಭಾರತದಲ್ಲಿ 112 ಕರೆಮಾಡಿ. ಕಾಯಬೇಡಿ.",urgentTitle:"ಇಂದೇ ತುರ್ತು ವೈದ್ಯಕೀಯ ಪರಿಶೀಲನೆ ಪಡೆಯಿರಿ",urgentText:"ಉತ್ತರಗಳಲ್ಲಿ ಅನಿಶ್ಚಿತತೆ ಅಥವಾ ಬೇಗ ಪರಿಶೀಲಿಸಬೇಕಾದ ಲಕ್ಷಣಗಳಿವೆ. ಇಂದೇ ವೈದ್ಯರನ್ನು ಅಥವಾ ತುರ್ತು ಆರೈಕೆ ಸೇವೆಯನ್ನು ಸಂಪರ್ಕಿಸಿ.",clinicTitle:"ಶೀಘ್ರದಲ್ಲೇ ಕ್ಲಿನಿಕ್ ಅಥವಾ ವೈದ್ಯರನ್ನು ಭೇಟಿ ಮಾಡಿ",clinicText:"ಮುಂದಿನ 24 ಗಂಟೆಗಳೊಳಗೆ ವೈದ್ಯಕೀಯ ಪರಿಶೀಲನೆ ಏರ್ಪಡಿಸಿ, ವಿಶೇಷವಾಗಿ ಲಕ್ಷಣಗಳು ಮುಂದುವರಿದರೆ ಅಥವಾ ದೈನಂದಿನ ಕೆಲಸಗಳಿಗೆ ತೊಂದರೆಯಾದರೆ.",homeTitle:"ಸದ್ಯಕ್ಕೆ ಮನೆಯಲ್ಲೇ ಗಮನಿಸುವುದು ಸೂಕ್ತವಾಗಿರಬಹುದು",homeText:"ನೀಡಿದ ಉತ್ತರಗಳ ಪ್ರಕಾರ ಎಚ್ಚರಿಕೆ ಸೂಚನೆ ಆಯ್ಕೆಮಾಡಿಲ್ಲ ಮತ್ತು ಲಕ್ಷಣಗಳು ಸೌಮ್ಯ ಹಾಗೂ ಇತ್ತೀಚಿನವು. ವಿಶ್ರಾಂತಿ ಪಡೆಯಿರಿ ಮತ್ತು ಸ್ಥಿತಿಯನ್ನು ಗಮನಿಸಿ.",homeBullets:["ಲಕ್ಷಣಗಳು ಮತ್ತು ಬದಲಾವಣೆಗಳನ್ನು ಗಮನಿಸಿ.","ಸಾಧ್ಯವಾದರೆ ದ್ರವ ಕುಡಿಯಿರಿ ಮತ್ತು ವಿಶ್ರಾಂತಿ ಪಡೆಯಿರಿ.","ಲಕ್ಷಣಗಳು ಮುಂದುವರಿದರೆ, ಹದಗೆಟ್ಟರೆ ಅಥವಾ ಚಿಂತೆ ಇದ್ದರೆ ವೈದ್ಯರ ಸಲಹೆ ಪಡೆಯಿರಿ."],
+notListed:"ಈ ಲಕ್ಷಣ ಈ ಮಾದರಿಯಲ್ಲಿ ಇಲ್ಲ. ಸ್ವಯಂಚಾಲಿತ ಫಲಿತಾಂಶದ ಮೇಲೆ ಅವಲಂಬಿಸದೆ ವೈದ್ಯಕೀಯ ಸಲಹೆ ಪಡೆಯಿರಿ.",unsureMsg:"ಒಂದು ಉತ್ತರ ಖಚಿತವಿಲ್ಲದ ಕಾರಣ, ಈ ಸಾಧನ ಮನೆಯಲ್ಲೇ ಗಮನಿಸಲು ಸುರಕ್ಷಿತವಾಗಿ ಸೂಚಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ. ಇಂದೇ ವೈದ್ಯರ ಸಲಹೆ ಪಡೆಯಿರಿ.",childMsg:"ಇದು 18 ವರ್ಷಕ್ಕಿಂತ ಕಡಿಮೆ ವಯಸ್ಸಿನವರಿಗಾಗಿ ಆಗಿದ್ದರೆ, ಪೋಷಕರು, ಪಾಲಕರು ಅಥವಾ ನಂಬಿಕೆಯ ವಯಸ್ಕರನ್ನು ಒಳಗೊಳ್ಳಿ.",elderMsg:"ವಯಸ್ಸಾದವರಿಗೆ ಸೌಮ್ಯ ಲಕ್ಷಣಗಳಿದ್ದರೂ ಬೇಗ ಪರಿಶೀಲನೆ ಬೇಕಾಗಬಹುದು.",infantMsg:"1 ವರ್ಷದೊಳಗಿನ ಮಗುವಿಗಾಗಿ ತಕ್ಷಣ ಆರೋಗ್ಯ ವೃತ್ತಿಪರರಿಂದ ಮಾರ್ಗದರ್ಶನ ಪಡೆಯಿರಿ.",noDiagnosis:"ಇದು ಆರೈಕೆ ಮಾರ್ಗದರ್ಶನ ಮಾತ್ರ, ರೋಗನಿರ್ಣಯವಲ್ಲ. ಇದು ಗಂಭೀರ ಕಾಯಿಲೆಯನ್ನು ತಳ್ಳಿಹಾಕುವುದಿಲ್ಲ. ಚಿಂತೆ ಇದ್ದರೆ ವೈದ್ಯಕೀಯ ಸಹಾಯ ಪಡೆಯಿರಿ.",privacy:"ಗೌಪ್ಯತೆ: ಉತ್ತರಗಳು ಈ ಪುಟದಲ್ಲೇ ಪ್ರಕ್ರಿಯೆಯಾಗುತ್ತವೆ. ಈ ಮಾದರಿ ಅವುಗಳನ್ನು ಸರ್ವರ್‌ಗೆ ಕಳುಹಿಸುವುದಿಲ್ಲ ಅಥವಾ ಉಳಿಸುವುದಿಲ್ಲ.",redFlag:"ಎಚ್ಚರಿಕೆ ಸೂಚನೆಯನ್ನು ಆಯ್ಕೆಮಾಡಲಾಗಿದೆ.",severe:"ತೀವ್ರ ಲಕ್ಷಣಗಳನ್ನು ವರದಿ ಮಾಡಲಾಗಿದೆ.",worsening:"ಸ್ಥಿತಿ ವೇಗವಾಗಿ ಹದಗೆಡುತ್ತಿದೆ.",impact:"ಸಾಮಾನ್ಯ ಚಟುವಟಿಕೆಗಳು ಅಥವಾ ಪ್ರತಿಕ್ರಿಯೆ ಮೇಲೆ ಪರಿಣಾಮವಾಗಿದೆ.",duration:"ಲಕ್ಷಣಗಳು 3 ದಿನಗಳಿಗಿಂತ ಹೆಚ್ಚು ಕಾಲ ಇವೆ.",vulnerable:"ವಯಸ್ಸಿನ ಕಾರಣದಿಂದ ಬೇಗ ಪರಿಶೀಲನೆ ಬೇಕಾಗಬಹುದು.",notSure:"ಒಂದು ಅಥವಾ ಹೆಚ್ಚು ಉತ್ತರಗಳು ಖಚಿತವಾಗಿರಲಿಲ್ಲ.",symptomOtherReason:"ಆಯ್ಕೆಮಾಡಿದ ಲಕ್ಷಣ ಈ ಮಾದರಿಯ ಪಟ್ಟಿಯಲ್ಲಿ ಇಲ್ಲ.",mildRecent:"ಲಕ್ಷಣಗಳು ಸೌಮ್ಯ ಮತ್ತು ಇತ್ತೀಚಿನವು ಎಂದು ವಿವರಿಸಲಾಗಿದೆ.",call112:"112 ಕರೆಮಾಡಿ",change:"ಉತ್ತರಗಳನ್ನು ಬದಲಿಸಿ",restartHint:"ಹೊಸ ಪರಿಶೀಲನೆ ಪ್ರಾರಂಭಿಸಲು ಮತ್ತೆ ಪ್ರಾರಂಭಿಸಿ."
+}};
+let lang='en',step=0,answers={age:null,red:null,syms:[],sev:null,worse:null,dur:null,impact:null},theme='light';
+const $=id=>document.getElementById(id);
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function reset(){step=0;answers={age:null,red:null,syms:[],sev:null,worse:null,dur:null,impact:null};render();}
+function setLang(k){lang=k;document.documentElement.lang=k;render();}
+function button(label,val,group,selected,extra=''){return `<button type="button" class="choice ${extra}" data-group="${group}" data-value="${val}" aria-pressed="${selected===val}"><span class="mark">${selected===val?'✓':''}</span><span>${label}</span></button>`;}
+function choices(items,group,selected,extraFn=()=>'',multi=false){return `<div class="choices">${items.map((x,i)=>button(esc(x),i,group,multi?(selected.includes(i)?i:null):selected,extraFn(i))).join('')}</div>`;}
+function progress(){const t=T[lang];$('steps').innerHTML=t.steps.map((s,i)=>`<div class="step ${i===Math.min(step,3)?'active':i<step?'done':''}"><span class="num">${i<step?'✓':i+1}</span><span>${esc(s)}</span></div>`).join('');}
+function shell(kicker,title,desc,body,back=true,next=true,disabled=false){const t=T[lang];$('app').innerHTML=`<div class="progress-top"><span>${esc(kicker)}</span><span>${Math.min(step+1,4)} / 4</span></div><div class="track"><div class="fill" style="width:${(Math.min(step+1,4)/4)*100}%"></div></div><div class="kicker">${esc(kicker)}</div><h2>${esc(title)}</h2><p class="desc">${esc(desc)}</p>${body}<div class="actions">${back?`<button class="secondary" data-action="back">${esc(t.back)}</button>`:'<span></span>'}${next?`<button class="primary" data-action="next" ${disabled?'disabled':''}>${esc(step===3?t.finish:t.next)}</button>`:''}</div>`;}
 function render(){
- const t=L[st.lang],c=document.getElementById('chat');
- document.documentElement.lang=st.lang;
- document.getElementById('sub').textContent=t.sub;
- document.getElementById('foot').textContent=t.proto;
- document.getElementById('lang').innerHTML=Object.keys(L).map(k=>`<button data-l="${k}" aria-pressed="${k==st.lang}">${L[k].n}</button>`).join('');
- let h='';
- const bot=x=>h+=`<div class="b">${esc(x)}</div>`,usr=x=>h+=`<div class="b u">${esc(x)}</div>`;
- const opts=(arr,key,sel)=>h+=`<div class="opts">${arr.map((o,i)=>`<button data-k="${key}" data-i="${i}" ${sel!=null?`aria-pressed="${sel===i}"`:''}>${esc(o)}</button>`).join('')}</div>`;
- bot(t.q[0]);
- if(st.age==null){opts(t.age,'age')}else{
-  usr(t.age[st.age]);bot(t.q[1]);
-  if(st.step==1){
-   h+=`<div class="opts">${SYM.map(k=>`<button class="${RED.includes(k)?'red':''}" data-k="sym" data-i="${k}" aria-pressed="${st.syms.includes(k)}">${esc(t.s[k])}</button>`).join('')}</div>`;
-   h+=`<button class="go" data-k="done" ${st.syms.length?'':'disabled'}>${esc(t.done)}</button>`;
-  }else{
-   usr(st.syms.map(k=>t.s[k]).join(', '));
-   if(st.syms.some(k=>RED.includes(k))){}else{
-    bot(t.q[2]);
-    if(st.sev==null)opts(t.sev,'sev');else{
-     usr(t.sev[st.sev]);bot(t.q[3]);
-     if(st.dur==null)opts(t.dur,'dur');else usr(t.dur[st.dur]);
-    }
-   }
-  }
- }
- if(st.step==4){
-  const x=triage(),v=getComputedStyle(document.documentElement).getPropertyValue(COL[x.lv]);
-  h+=`<div class="res" style="--c:var(${COL[x.lv]})"><h2>${esc(t.lv[x.lv][0])}</h2><p>${esc(t.lv[x.lv][1])}</p><h3>${esc(t.why)}</h3><ul>${x.r.map(k=>`<li>${esc(t.rs[k])}</li>`).join('')}</ul><div class="note">${esc(t.note)}</div></div><button class="again" data-k="again">${esc(t.again)}</button>`;
- }
- c.innerHTML=h;
- c.lastElementChild&&c.lastElementChild.scrollIntoView({block:'nearest',behavior:'smooth'});
+ const t=T[lang];$('tagline').textContent=t.tagline;$('eyebrow').textContent=t.eyebrow;$('heroTitle').textContent=t.heroTitle;$('heroText').textContent=t.heroText;$('sideTitle').textContent=t.sideTitle;$('sideText').textContent=t.sideText;$('noticeTitle').textContent=t.noticeTitle;$('noticeText').textContent=t.noticeText;$('stepsTitle').textContent=t.stepsTitle;$('footerLeft').textContent=t.footerLeft;$('footerRight').textContent=t.footerRight;progress();
+ if(step===0){$('app').innerHTML=`<div class="kicker">${esc(t.steps[0])}</div><h2>${esc(t.start)}</h2><p class="desc">${esc(t.startDesc)}</p><div class="pill">🔒 ${esc(t.privacy)}</div><div class="actions"><span></span><button class="primary" data-action="begin">${esc(t.begin)} →</button></div>`;return;}
+ if(step===1){const b=t.ages.map((x,i)=>button(esc(x),i,'age',answers.age)).join('');shell(t.steps[0],t.ageQ,t.ageD,`<div class="choices">${b}</div>`,false,true,answers.age===null);return;}
+ if(step===2){const b=t.reds.map((x,i)=>button(esc(x),i,'red',answers.red,'red')).join('')+button(esc(t.none),8,'red',answers.red)+button(esc(t.unsure),9,'red',answers.red);shell(t.steps[1],t.redQ,t.redD,`<div class="choices">${b}</div>`,true,true,answers.red===null);return;}
+ if(step===3){const b=t.syms.map((x,i)=>button(esc(x),i,'sym',answers.syms.includes(i)?i:null,'')).join('');shell(t.steps[2],t.symQ,t.symD+ ' '+t.symOther,`<div class="choices">${b}</div>`,true,true,answers.syms.length===0);return;}
+ if(step===4){const b=t.sevs.map((x,i)=>button(esc(x),i,'sev',answers.sev)).join('');shell(t.steps[3],t.sevQ,t.sevD,`<div class="choices">${b}</div>`,true,true,answers.sev===null);return;}
+ if(step===5){const b=[t.yes,t.no,t.unsure2].map((x,i)=>button(esc(x),i,'worse',answers.worse)).join('');shell(t.steps[3],t.worseQ,t.worseD,`<div class="choices">${b}</div>`,true,true,answers.worse===null);return;}
+ if(step===6){const b=t.durs.map((x,i)=>button(esc(x),i,'dur',answers.dur)).join('');shell(t.steps[3],t.durQ,t.durD,`<div class="choices">${b}</div>`,true,true,answers.dur===null);return;}
+ if(step===7){const b=t.impacts.map((x,i)=>button(esc(x),i,'impact',answers.impact)).join('');shell(t.steps[3],t.impactQ,t.impactD,`<div class="choices">${b}</div>`,true,true,answers.impact===null);return;}
+ if(step===8){showResult();return;}
 }
-document.addEventListener('click',e=>{
+function showResult(){
+ const t=T[lang];let level='home',reasons=[];
+ const age=answers.age,red=answers.red,other=answers.syms.includes(9),unsure=answers.sev===3||answers.worse===2||answers.dur===3||answers.impact===3;
+ if(red!==8){level=red===9?'urgent':'emergency';reasons.push(t.redFlag);}
+ else{
+  if(answers.sev===2){level='urgent';reasons.push(t.severe);}
+  if(answers.worse===0){level='urgent';reasons.push(t.worsening);}
+  if(answers.impact===2){level='urgent';reasons.push(t.impact);}
+  if(answers.dur===2){if(level==='home')level='clinic';reasons.push(t.duration);}
+  if(age===0){level='urgent';reasons.push(t.infantMsg);}
+  else if(age===1||age===3){if(level==='home')level='clinic';reasons.push(t.vulnerable);}
+  if(unsure&&level!=='emergency'){level='urgent';reasons.push(t.notSure);}
+  if(other&&level!=='emergency'){level='urgent';reasons.push(t.symptomOtherReason);}
+  if(answers.sev===1&&level==='home'){level='clinic';}
+  if(answers.worse===0||answers.impact===1){if(level==='home')level='clinic';}
+  if(level==='home')reasons.push(t.mildRecent);
+ }
+ const titles={emergency:t.emergencyTitle,urgent:t.urgentTitle,clinic:t.clinicTitle,home:t.homeTitle};
+ const texts={emergency:t.emergencyText,urgent:t.urgentText,clinic:t.clinicText,home:t.homeText};
+ const extra=[];
+ if(age===0)extra.push(t.infantMsg);else if(age===1)extra.push(t.childMsg);else if(age===3)extra.push(t.elderMsg);
+ if(age===1||age===2)extra.push(t.childMsg);
+ if(other)extra.push(t.notListed);
+ if(unsure)extra.push(t.unsureMsg);
+ const list=[...new Set(reasons)].map(x=>`<li>${esc(x)}</li>`).join('');
+ const bullets=level==='home'?`<ul>${t.homeBullets.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'';
+ $('app').innerHTML=`<div class="progress-top"><span>${esc(t.resultTitle)}</span><span>✓</span></div><div class="track"><div class="fill" style="width:100%"></div></div><div class="kicker">${esc(t.resultTitle)}</div><div class="result ${level}"><h3>${esc(titles[level])}</h3><p>${esc(texts[level])}</p>${level==='home'?bullets:''}${level==='emergency'?`<a class="call" href="tel:112">${esc(t.call112)} · 112</a>`:''}<h4>${esc(t.why)}</h4><ul>${list}</ul></div>${extra.length?`<div class="notice" style="margin-top:14px"><div>${extra.map(esc).join('<br>')}</div></div>`:''}<div class="fine"><b>${esc(t.safety)}:</b> ${esc(t.noDiagnosis)}<br><br>${esc(t.privacy)}</div><div class="actions"><button class="secondary" data-action="edit">${esc(t.change)}</button><button class="primary" data-action="restart">${esc(t.restart)}</button></div>`;
+}
+$('app').addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
- const l=b.dataset.l,k=b.dataset.k,i=b.dataset.i;
- if(l){st.lang=l;return render()}
- if(k=='age'){st.age=+i;st.step=1}
- else if(k=='sym'){const a=st.syms,j=a.indexOf(i);j<0?a.push(i):a.splice(j,1)}
- else if(k=='done'){st.step=st.syms.some(s=>RED.includes(s))?4:2}
- else if(k=='sev'){st.sev=+i}
- else if(k=='dur'){st.dur=+i;st.step=4}
- else if(k=='again'){reset()}
- render();
+ const g=b.dataset.group,v=Number(b.dataset.value),a=b.dataset.action;
+ if(a==='begin'){step=1;render();return;}
+ if(a==='restart'){reset();return;}
+ if(a==='edit'){step=1;render();return;}
+ if(a==='back'){step=Math.max(1,step-1);render();return;}
+ if(g){
+  if(g==='sym'){const i=answers.syms.indexOf(v);if(i>=0)answers.syms.splice(i,1);else answers.syms.push(v);if(v===9&&answers.syms.includes(9))answers.syms=[9];else if(v!==9)answers.syms=answers.syms.filter(x=>x!==9);}
+  else answers[g]=v;
+  render();return;
+ }
+ if(a==='next'){
+  if(step===1&&answers.age===null)return;
+  if(step===2&&answers.red===null)return;
+  if(step===3&&!answers.syms.length)return;
+  if(step===4&&answers.sev===null)return;
+  if(step===5&&answers.worse===null)return;
+  if(step===6&&answers.dur===null)return;
+  if(step===7&&answers.impact===null)return;
+  if(step===2&&answers.red!==8){step=8;render();return;}
+  step=step===7?8:step+1;render();
+ }
 });
+$('language').addEventListener('change',e=>setLang(e.target.value));
+$('theme').addEventListener('click',()=>{theme=theme==='light'?'dark':'light';document.documentElement.dataset.theme=theme;});
 render();
 </script>
-</body>
-</html>
+</body></html>
